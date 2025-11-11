@@ -1,0 +1,33 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Rock Paper Scissors";
+    var username = Context.Session.GetString("Username");
+}
+
+<div class="container text-center mt-5">
+    <div class="card col-md-6 mx-auto p-4">
+        <h2 class="mb-3">Welcome, @username!</h2>
+        <a class="btn btn-danger mb-3" href="/Account/Logout">Logout</a>
+
+        <h3 class="mb-3">Play Rock-Paper-Scissors</h3>
+        <form method="post" action="/Home/Play">
+            <button class="btn btn-primary" type="submit" name="playerChoice" value="Rock">🪨 Rock</button>
+            <button class="btn btn-warning" type="submit" name="playerChoice" value="Paper">📄 Paper</button>
+            <button class="btn btn-success" type="submit" name="playerChoice" value="Scissors">✂️ Scissors</button>
+        </form>
+
+        @if (ViewBag.Result != null)
+        {
+            <div class="result mt-4">
+                <p>Player Choice: <strong>@ViewBag.PlayerChoice</strong></p>
+                <p>Computer Choice: <strong>@ViewBag.ComputerChoice</strong></p>
+                <h3>@ViewBag.Result</h3>
+
+                <hr />
+                <h4>Score</h4>
+                <p><strong>@username:</strong> @ViewBag.PlayerScore</p>
+                <p><strong>Computer:</strong> @ViewBag.ComputerScore</p>
+            </div>
+        }
+    </div>
+</div>
